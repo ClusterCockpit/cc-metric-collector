@@ -165,6 +165,21 @@ func genLikwidEventSet(input LikwidCollectorEventsetConfig) LikwidEventsetConfig
 	}
 }
 
+// free releases the C strings allocated by genLikwidEventSet().
+// It must be called once the event set is no longer used by LIKWID,
+// otherwise the C heap grows with every measurement.
+func (e *LikwidEventsetConfig) free() {
+	for i, c := range e.eorder {
+		C.free(unsafe.Pointer(c))
+		e.eorder[i] = nil
+	}
+	e.eorder = nil
+	if e.estr != nil {
+		C.free(unsafe.Pointer(e.estr))
+		e.estr = nil
+	}
+}
+
 func testLikwidMetricFormula(formula string, params []string) bool {
 	myparams := make(map[string]float64)
 	for _, p := range params {
@@ -464,6 +479,17 @@ func (m *LikwidCollector) takeMeasurement(evidx int, evset LikwidEventsetConfig,
 	signal.Notify(sigchan, os.Interrupt)
 	signal.Notify(sigchan, syscall.SIGCHLD)
 
+	// Release the signal registration and LIKWID's internal perfmon data on
+	// every return path. On success, finalization is handled explicitly at
+	// the end of this function (which may skip it on a lock file event).
+	finalized := false
+	defer func() {
+		signal.Stop(sigchan)
+		if !finalized {
+			C.perfmon_finalize()
+		}
+	}()
+
 	// Add an event string to LIKWID
 	var gid C.int
 	select {
@@ -597,7 +623,7 @@ func (m *LikwidCollector) takeMeasurement(evidx int, evset LikwidEventsetConfig,
 	}
 
 	// Deallocates all internal data that is used during performance monitoring
-	signal.Stop(sigchan)
+	finalized = true
 	select {
 	case e := <-watcher.Events:
 		if e.Op != fsnotify.Chmod {
@@ -841,6 +867,10 @@ func (m *LikwidCollector) ReadThread(interval time.Duration, output chan lp.CCMe
 
 	for evidx, evset := range m.config.Eventsets {
 		e := genLikwidEventSet(evset)
+		// The C strings of the event set are only needed during this read.
+		// Free them when ReadThread returns (after calcGlobalMetrics(), which
+		// only uses the Go-side results).
+		defer e.free()
 		e.internal = evidx
 		skip := false
 		if !skip {
