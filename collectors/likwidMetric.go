@@ -358,7 +358,7 @@ func (m *LikwidCollector) Init(config json.RawMessage) error {
 		for _, c := range m.cpulist {
 			m.measureThread.Call(
 				func() {
-					retCode := C.HPMaddThread(C.uint32_t(c))
+					retCode := C.HPMaddThread(C.int(c))
 					if retCode != 0 {
 						err := fmt.Errorf("C.HPMaddThread(%v) failed with return code %v", c, retCode)
 						cclog.ComponentError(m.name, err.Error())
@@ -368,11 +368,11 @@ func (m *LikwidCollector) Init(config json.RawMessage) error {
 	}
 	m.sock2tid = make(map[int]int)
 	tmp := make([]C.int, 1)
-	for _, sid := range topo.SocketList() {
-		cstr := C.CString(fmt.Sprintf("S%d:0", sid))
+	for off := range topo.SocketList() {
+		cstr := C.CString(fmt.Sprintf("S%d:0", off))
 		ret = C.cpustr_to_cpulist(cstr, &tmp[0], 1)
 		if ret > 0 {
-			m.sock2tid[sid] = m.cpu2tid[int(tmp[0])]
+			m.sock2tid[off] = m.cpu2tid[int(tmp[0])]
 		}
 		C.free(unsafe.Pointer(cstr))
 	}
