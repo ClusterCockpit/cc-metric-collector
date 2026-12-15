@@ -16,6 +16,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"errors"
 
 	cclogger "github.com/ClusterCockpit/cc-lib/v2/ccLogger"
 )
@@ -200,8 +201,12 @@ func init() {
 		cache.SocketList[i] = fileToInt(filepath.Join(topoBase, "physical_package_id"))
 
 		// Lookup CPU die id
-		cache.DieList[i] = fileToInt(filepath.Join(topoBase, "die_id"))
-		if cache.DieList[i] < 0 {
+		if _, err := os.Stat(filepath.Join(topoBase, "die_id")); !errors.Is(err, os.ErrNotExist) {
+			cache.DieList[i] = fileToInt(filepath.Join(topoBase, "die_id"))
+			if cache.DieList[i] < 0 {
+				cache.DieList[i] = cache.SocketList[i]
+			}
+		} else {
 			cache.DieList[i] = cache.SocketList[i]
 		}
 
