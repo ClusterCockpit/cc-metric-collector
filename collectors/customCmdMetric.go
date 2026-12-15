@@ -16,6 +16,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"sync"
 
 	cclog "github.com/ClusterCockpit/cc-lib/v2/ccLogger"
 	lp "github.com/ClusterCockpit/cc-lib/v2/ccMessage"
@@ -62,7 +63,7 @@ func (m *CustomCmdCollector) Init(config json.RawMessage) error {
 	// Check if command can be executed
 	for _, c := range m.config.Commands {
 		cmdFields := strings.Fields(c)
-		command := exec.Command(cmdFields[0], cmdFields[1:]...)
+		command := exec.Command(cmdFields[0])
 		if _, err := command.Output(); err != nil {
 			cclog.ComponentWarn(
 				m.name,
@@ -95,62 +96,72 @@ func (m *CustomCmdCollector) Read(interval time.Duration, output chan lp.CCMessa
 		return
 	}
 
+	var wg sync.WaitGroup
 	// Execute configured commands
 	for _, cmdFields := range m.cmdFieldsSlice {
-		command := exec.Command(cmdFields[0], cmdFields[1:]...)
-		stdout, err := command.Output()
-		if err != nil {
-			cclog.ComponentError(
-				m.name,
-				fmt.Sprintf("Read(): Failed to read command output for command \"%s\": %v", command.String(), err),
-			)
-			continue
-		}
-
-		// Read and decode influxDB line-protocol from command output
-		metrics, err := lp.FromBytes(stdout)
-		if err != nil {
-			cclog.ComponentError(
-				m.name,
-				fmt.Sprintf("Read(): Failed to decode influx Message: %v", err),
-			)
-			continue
-		}
-		for _, metric := range metrics {
-			if slices.Contains(m.config.ExcludeMetrics, metric.Name()) {
-				continue
+		wg.Add(1)
+		go func() {
+			command := exec.Command(cmdFields[0], cmdFields[1:]...)
+			stdout, err := command.Output()
+			if err != nil {
+				cclog.ComponentError(
+					m.name,
+					fmt.Sprintf("Read(): Failed to read command output for command \"%s\": %v", command.String(), err),
+				)
+				return
 			}
-			output <- metric
-		}
+
+			// Read and decode influxDB line-protocol from command output
+			metrics, err := lp.FromBytes(stdout)
+			if err != nil {
+				cclog.ComponentError(
+					m.name,
+					fmt.Sprintf("Read(): Failed to decode influx Message: %v", err),
+				)
+				return
+			}
+			for _, metric := range metrics {
+				if slices.Contains(m.config.ExcludeMetrics, metric.Name()) {
+					return
+				}
+				output <- metric
+			}
+				wg.Done()
+		}()
 	}
 
 	// Read configured files
 	for _, filename := range m.files {
-		input, err := os.ReadFile(filename)
-		if err != nil {
-			cclog.ComponentError(
-				m.name,
-				fmt.Sprintf("Read(): Failed to read file \"%s\": %v\n", filename, err),
-			)
-			continue
-		}
-
-		// Read and decode influxDB line-protocol from file
-		metrics, err := lp.FromBytes(input)
-		if err != nil {
-			cclog.ComponentError(
-				m.name,
-				fmt.Sprintf("Read(): Failed to decode influx Message: %v", err),
-			)
-			continue
-		}
-		for _, metric := range metrics {
-			if slices.Contains(m.config.ExcludeMetrics, metric.Name()) {
-				continue
+		wg.Add(1)
+		go func() {
+			input, err := os.ReadFile(filename)
+			if err != nil {
+				cclog.ComponentError(
+					m.name,
+					fmt.Sprintf("Read(): Failed to read file \"%s\": %v\n", filename, err),
+				)
+				return
 			}
-			output <- metric
-		}
+
+			// Read and decode influxDB line-protocol from file
+			metrics, err := lp.FromBytes(input)
+			if err != nil {
+				cclog.ComponentError(
+					m.name,
+					fmt.Sprintf("Read(): Failed to decode influx Message: %v", err),
+				)
+				return
+			}
+			for _, metric := range metrics {
+				if slices.Contains(m.config.ExcludeMetrics, metric.Name()) {
+					continue
+				}
+				output <- metric
+			}
+			wg.Done()
+		}()
 	}
+	wg.Wait()
 }
 
 func (m *CustomCmdCollector) Close() {
