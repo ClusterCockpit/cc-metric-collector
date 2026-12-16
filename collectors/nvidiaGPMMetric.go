@@ -94,6 +94,289 @@ var NvidiaGPMMetrics []NvidiaGPMMetricDef = []NvidiaGPMMetricDef{
 		id:      nvml.GPM_METRIC_FP16_UTIL,
 		unit:    "%",
 	},
+	{
+		name:    "PCIE_TX_PER_SEC",
+		outname: "nv_gpm_pcie_tx_per_sec",
+		id:      nvml.GPM_METRIC_PCIE_TX_PER_SEC,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "PCIE_RX_PER_SEC",
+		outname: "nv_gpm_pcie_rx_per_sec",
+		id:      nvml.GPM_METRIC_PCIE_RX_PER_SEC,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "NVDEC_0_UTIL",
+		outname: "nv_gpm_nvdec0_util",
+		id:      nvml.GPM_METRIC_NVDEC_0_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVDEC_1_UTIL",
+		outname: "nv_gpm_nvdec1_util",
+		id:      nvml.GPM_METRIC_NVDEC_1_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVDEC_2_UTIL",
+		outname: "nv_gpm_nvdec2_util",
+		id:      nvml.GPM_METRIC_NVDEC_2_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVDEC_3_UTIL",
+		outname: "nv_gpm_nvdec3_util",
+		id:      nvml.GPM_METRIC_NVDEC_3_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVDEC_4_UTIL",
+		outname: "nv_gpm_nvdec4_util",
+		id:      nvml.GPM_METRIC_NVDEC_4_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVDEC_5_UTIL",
+		outname: "nv_gpm_nvdec5_util",
+		id:      nvml.GPM_METRIC_NVDEC_5_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVDEC_6_UTIL",
+		outname: "nv_gpm_nvdec6_util",
+		id:      nvml.GPM_METRIC_NVDEC_6_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVDEC_7_UTIL",
+		outname: "nv_gpm_nvdec7_util",
+		id:      nvml.GPM_METRIC_NVDEC_7_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVJPG_0_UTIL",
+		outname: "nv_gpm_nvjpg0_util",
+		id:      nvml.GPM_METRIC_NVJPG_0_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVJPG_1_UTIL",
+		outname: "nv_gpm_nvjpg1_util",
+		id:      nvml.GPM_METRIC_NVJPG_1_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVJPG_2_UTIL",
+		outname: "nv_gpm_nvjpg2_util",
+		id:      nvml.GPM_METRIC_NVJPG_2_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVJPG_3_UTIL",
+		outname: "nv_gpm_nvjpg3_util",
+		id:      nvml.GPM_METRIC_NVJPG_3_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVJPG_4_UTIL",
+		outname: "nv_gpm_nvjpg4_util",
+		id:      nvml.GPM_METRIC_NVJPG_4_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVJPG_5_UTIL",
+		outname: "nv_gpm_nvjpg5_util",
+		id:      nvml.GPM_METRIC_NVJPG_5_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVJPG_6_UTIL",
+		outname: "nv_gpm_nvjpg6_util",
+		id:      nvml.GPM_METRIC_NVJPG_6_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVJPG_7_UTIL",
+		outname: "nv_gpm_nvjpg7_util",
+		id:      nvml.GPM_METRIC_NVJPG_7_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVOFA_0_UTIL",
+		outname: "nv_gpm_nvofa0_util",
+		id:      nvml.GPM_METRIC_NVOFA_0_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVOFA_1_UTIL",
+		outname: "nv_gpm_nvofa1_util",
+		id:      nvml.GPM_METRIC_NVOFA_1_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVLINK_TOTAL_RX_PER_SEC",
+		outname: "nv_gpm_nvlink_total_rx_per_sec",
+		id:      nvml.GPM_METRIC_NVLINK_TOTAL_RX_PER_SEC,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "NVLINK_TOTAL_TX_PER_SEC",
+		outname: "nv_gpm_nvlink_total_tx_per_sec",
+		id:      nvml.GPM_METRIC_NVLINK_TOTAL_TX_PER_SEC,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "C2C_TOTAL_TX_PER_SEC",
+		outname: "nv_gpm_c2c_total_tx_per_sec",
+		id:      nvml.GPM_METRIC_C2C_TOTAL_TX_PER_SEC,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "C2C_TOTAL_RX_PER_SEC",
+		outname: "nv_gpm_c2c_total_rx_per_sec",
+		id:      nvml.GPM_METRIC_C2C_TOTAL_RX_PER_SEC,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "C2C_DATA_TX_PER_SEC",
+		outname: "nv_gpm_c2c_data_tx_per_sec",
+		id:      nvml.GPM_METRIC_C2C_DATA_TX_PER_SEC,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "C2C_DATA_RX_PER_SEC",
+		outname: "nv_gpm_c2c_data_rx_per_sec",
+		id:      nvml.GPM_METRIC_C2C_DATA_RX_PER_SEC,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "HOSTMEM_CACHE_HIT",
+		outname: "nv_gpm_hostmem_cache_hit",
+		id:      nvml.GPM_METRIC_HOSTMEM_CACHE_HIT,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "HOSTMEM_CACHE_MISS",
+		outname: "nv_gpm_hostmem_cache_miss",
+		id:      nvml.GPM_METRIC_HOSTMEM_CACHE_MISS,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "PEERMEM_CACHE_HIT",
+		outname: "nv_gpm_peermem_cache_hit",
+		id:      nvml.GPM_METRIC_PEERMEM_CACHE_HIT,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "PEERMEM_CACHE_MISS",
+		outname: "nv_gpm_peermem_cache_miss",
+		id:      nvml.GPM_METRIC_PEERMEM_CACHE_MISS,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "DRAM_CACHE_HIT",
+		outname: "nv_gpm_dram_cache_hit",
+		id:      nvml.GPM_METRIC_DRAM_CACHE_HIT,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "DRAM_CACHE_MISS",
+		outname: "nv_gpm_dram_cache_miss",
+		id:      nvml.GPM_METRIC_DRAM_CACHE_MISS,
+		unit:    "MiB/s",
+	},
+	{
+		name:    "NVENC_0_UTIL",
+		outname: "nv_gpm_nvenc0_util",
+		id:      nvml.GPM_METRIC_NVENC_0_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVENC_1_UTIL",
+		outname: "nv_gpm_nvenc1_util",
+		id:      nvml.GPM_METRIC_NVENC_1_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVENC_2_UTIL",
+		outname: "nv_gpm_nvenc2_util",
+		id:      nvml.GPM_METRIC_NVENC_2_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "NVENC_3_UTIL",
+		outname: "nv_gpm_nvenc3_util",
+		id:      nvml.GPM_METRIC_NVENC_3_UTIL,
+		unit:    "%",
+	},
+	{
+		name:    "SM_CYCLES_ELAPSED",
+		outname: "nv_gpm_sm_cycles_elapsed",
+		id:      nvml.GPM_METRIC_SM_CYCLES_ELAPSED,
+		unit:    "cycles",
+	},
+	{
+		name:    "SM_CYCLES_ACTIVE",
+		outname: "nv_gpm_sm_cycles_active",
+		id:      nvml.GPM_METRIC_SM_CYCLES_ACTIVE,
+		unit:    "cycles",
+	},
+	{
+		name:    "MMA_CYCLES_ACTIVE",
+		outname: "nv_gpm_mma_cycles_active",
+		id:      nvml.GPM_METRIC_MMA_CYCLES_ACTIVE,
+		unit:    "cycles",
+	},
+
+	{
+		name:    "DMMA_CYCLES_ACTIVE",
+		outname: "nv_gpm_dmma_cycles_active",
+		id:      nvml.GPM_METRIC_DMMA_CYCLES_ACTIVE,
+		unit:    "cycles",
+	},
+	{
+		name:    "HMMA_CYCLES_ACTIVE",
+		outname: "nv_gpm_hmma_cycles_active",
+		id:      nvml.GPM_METRIC_HMMA_CYCLES_ACTIVE,
+		unit:    "cycles",
+	},
+	{
+		name:    "IMMA_CYCLES_ACTIVE",
+		outname: "nv_gpm_imma_cycles_active",
+		id:      nvml.GPM_METRIC_IMMA_CYCLES_ACTIVE,
+		unit:    "cycles",
+	},
+	{
+		name:    "DFMA_CYCLES_ACTIVE",
+		outname: "nv_gpm_dfma_cycles_active",
+		id:      nvml.GPM_METRIC_DFMA_CYCLES_ACTIVE,
+		unit:    "cycles",
+	},
+	{
+		name:    "INT_CYCLES_ACTIVE",
+		outname: "nv_gpm_int_cycles_active",
+		id:      nvml.GPM_METRIC_INTEGER_CYCLES_ACTIVE,
+		unit:    "cycles",
+	},
+	{
+		name:    "FP64_CYCLES_ACTIVE",
+		outname: "nv_gpm_fp64_cycles_active",
+		id:      nvml.GPM_METRIC_FP64_CYCLES_ACTIVE,
+		unit:    "cycles",
+	},
+	{
+		name:    "FP32_CYCLES_ACTIVE",
+		outname: "nv_gpm_fp32_cycles_active",
+		id:      nvml.GPM_METRIC_FP32_CYCLES_ACTIVE,
+		unit:    "cycles",
+	},
+	{
+		name:    "FP16_CYCLES_ACTIVE",
+		outname: "nv_gpm_fp16_cycles_active",
+		id:      nvml.GPM_METRIC_FP16_CYCLES_ACTIVE,
+		unit:    "cycles",
+	},
 }
 
 type NvidiaGPMCollectorConfig struct {
@@ -124,8 +407,8 @@ type NvidiaGPMCollectorDevice struct {
 type NvidiaGPMCollector struct {
 	metricCollector
 
-	config   NvidiaGPMCollectorConfig
-	gpus     []*NvidiaGPMCollectorDevice
+	config NvidiaGPMCollectorConfig
+	gpus   []*NvidiaGPMCollectorDevice
 }
 
 func (m *NvidiaGPMCollector) Init(config json.RawMessage) error {
