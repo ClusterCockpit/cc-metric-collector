@@ -1124,10 +1124,7 @@ func readEfficiency(device *NvidiaCollectorDevice, output chan lp.CCMessage) err
 				util, ret := nvml.DeviceGetUtilizationRates(device.device)
 				if ret == nvml.SUCCESS {
 					factor := float64(curPower) / float64(maxPower)
-					eff := uint32(float64(util.Gpu) * factor)
-					if eff > 100 {
-						eff = 100
-					}
+					eff := min(uint32(float64(util.Gpu) * factor), 100)
 					y, err := lp.NewMetric("nv_util_eff", device.tags, device.meta, eff, time.Now())
 					if err == nil {
 						y.AddTag("unit", "percent")
