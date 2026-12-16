@@ -52,3 +52,29 @@ Available Metrics:
 * `nv_gpm_fp64_util`
 * `nv_gpm_fp32_util`
 * `nv_gpm_fp16_util`
+* `nv_gpm_pcie_tx_per_sec`
+* `nv_gpm_pcie_rx_per_sec`
+* `nv_gpm_nvdec0_util` - `nv_gpm_nvdec7_util`
+* `nv_gpm_nvjpg0_util` - `nv_gpm_nvjpg7_util`
+* `nv_gpm_nvofa0_util` - `nv_gpm_nvofa1_util`
+* `nv_gpm_nvlink_total_rx_per_sec`
+* `nv_gpm_nvlink_total_tx_per_sec`
+* `nv_gpm_c2c_total_tx_per_sec`
+* `nv_gpm_c2c_total_rx_per_sec`
+* `nv_gpm_c2c_data_tx_per_sec`
+* `nv_gpm_c2c_data_rx_per_sec`
+* `nv_gpm_hostmem_cache_hit` and `nv_gpm_hostmem_cache_miss`
+* `nv_gpm_peermem_cache_hit` and `nv_gpm_peermem_cache_miss`
+* `nv_gpm_dram_cache_hit` and `nv_gpm_dram_cache_miss`
+* `nv_gpm_nvenc0_util` - `nv_gpm_nvenc3_util`
+* `nv_gpm_sm_cycles_elapsed`
+* `nv_gpm_sm_cycles_active`
+* `nv_gpm_mma_cycles_active`
+* `nv_gpm_dmma_cycles_active`
+* `nv_gpm_hmma_cycles_active`
+* `nv_gpm_imma_cycles_active`
+* `nv_gpm_dfma_cycles_active`
+* `nv_gpm_int_cycles_active`
+* `nv_gpm_fp64_cycles_active`
+* `nv_gpm_fp32_cycles_active`
+* `nv_gpm_fp16_cycles_active`
